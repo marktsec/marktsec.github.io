@@ -2,6 +2,7 @@
 layout: post
 title: "License to Encrypt: 'The Gentlemen' Make Their Move"
 date: 2025-11-18
+origin: cybereason-archive
 categories: [Ransomware, Threat-Intelligence]
 tags: [TheGentlemen, RaaS, ESXi, ReverseEngineering, MITRE-ATT&CK]
 author: Mark T. (marktsec)
@@ -17,8 +18,6 @@ excerpt: "An in-depth analysis of The Gentlemen, an emerging Ransomware-as-a-Ser
 > **Original publisher:** Cybereason  
 > **Authors:** Mark T.
 
-# License to Encrypt: “The Gentlemen” Make Their Move
-
 | | |
 |---|---|
 | **Publication date** | November 18, 2025 |
@@ -28,27 +27,27 @@ excerpt: "An in-depth analysis of The Gentlemen, an emerging Ransomware-as-a-Ser
 
 "The Gentlemen" ransomware group, which emerged around July 2025 as a ransomware threat actor group with relatively advanced methodologies. The Gentlemen group employs a dual-extortion strategy, not only encrypting sensitive files but also exfiltrating critical business data and threatening to publish it on dark web leak sites unless a ransom is paid. The group has demonstrated a unique approach by combining established ransomware techniques with newer strategies, making them quick to adapt to new attack vectors, allowing them to remain a persistent to evolving threat to organizations worldwide.
 
-![Figure 1](/assets/images/thegentlemen/figure1.jpg)
+![The Gentlemen ransomware banner reading: Your network is locked by The Gentlemen](/assets/images/thegentlemen/figure1.webp){: width="936" height="524"}
 
 ## Key Points
 **Emergence of “The Gentlemen”:** “The Gentlemen” ransomware group emerged around July 2025, and according to their data leak site activity, began the publication of 48 victims in September and October 2025.
 They employ advanced dual-extortion tactics, encrypting data while also exfiltrating sensitive business information, threatening to release it unless a ransom is paid.
 
-![Figure 2](/assets/images/thegentlemen/figure2.jpg)
+![Figure 2: The Gentlemen dark web leak site online](/assets/images/thegentlemen/figure2.webp){: loading="lazy" width="611" height="352"}
 *Figure 2. “The Gentlemen” DLS is Online*
 
 **Development of RaaS and Affiliate Models:** According to a statement from PRODAFT, before creating their own Ransomware-as-a-Service (RaaS) platform, “The Gentlemen” experimented with various affiliate models used by other prominent ransomware groups. This experience allowed them to refine their methods and eventually create their own RaaS operation.
 
-![Figure 3](/assets/images/thegentlemen/figure3.jpg)
+![PRODAFT post linking Phantom Mantis (ArmCorp) and LARVA-368 to The Gentlemen RaaS](/assets/images/thegentlemen/figure3.webp){: loading="lazy" width="501" height="385"}
 
-![Figure 4](/assets/images/thegentlemen/figure4.png)
+![Figure 4: Hastalamuerte (LARVA-368) forum post seeking access to the Qilin ransomware panel](/assets/images/thegentlemen/figure4.webp){: loading="lazy" width="680" height="116"}
 *Hastalamuerte (LARVA-368) was seeking access to the Qilin ransomware locker panel. They mention being new to the operations and express interest in exploring other ransomware software options on the market. This suggests that the user may have been considering or testing various RaaS platforms before eventually developing their own.*
 
 **Latest Ransomware Update:** The most recent update from The Gentlemen introduces advanced capabilities for automatic self-restart and run-on-boot functionality, enhancing their persistence on compromised systems. The ransomware also now supports flexible encryption speeds and distribution methods using WMI, PowerShell remoting, and other tools to propagate across networks. Additionally, it targets both local disks and network-shared drives, emphasizing the group's evolving approach to maintaining control and increasing the impact of their attacks.
 
-![Figure 5](/assets/images/thegentlemen/figure5.png)
+![Forum post by Zeta88 detailing Win, Linux, and ESXi locker changelog updates](/assets/images/thegentlemen/figure5.webp){: loading="lazy" width="662" height="295"}
 
-![Figure 6](/assets/images/thegentlemen/figure6.png)
+![Figure 6: The Gentlemen ransomware changelogs posted on a darknet forum](/assets/images/thegentlemen/figure6.webp){: loading="lazy" width="936" height="294"}
 *The ransomware changelogs from the darknet forum*
 
 The group has released significant updates to its Win/Linux/ESXi locker variants, introducing improved automation, persistence, and encryption performance.
@@ -94,11 +93,11 @@ The Gentlemen ransomware combines advanced encryption techniques with dynamic pr
 
 Key capabilities include its powerful encryption mechanisms, specialized ESXi lockers, and persistent access features, including self-restart and run-on-boot functionality. Additionally, the group’s dual-extortion tactics—encrypting files while exfiltrating sensitive data for later release—are central to its operational strategy.
 
-![Figure 7](/assets/images/thegentlemen/figure7.png)
+![Figure 7: The Gentlemen forum user profile](/assets/images/thegentlemen/figure7.webp){: loading="lazy" width="780" height="210"}
 
-![Figure 8](/assets/images/thegentlemen/figure8.png)
+![Figure 8: Zeta88 profile avatar for The Gentlemen](/assets/images/thegentlemen/figure8.webp){: loading="lazy" width="170" height="208"}
 
-![Figure 9](/assets/images/thegentlemen/figure9.png)
+![Figure 9: The Gentlemen dark web forum and X accounts](/assets/images/thegentlemen/figure9.webp){: loading="lazy" width="167" height="167"}
 *“The Gentlemen” accounts on dark web forums and X.*
 
 ### **RaaS Capabilities:**
@@ -113,9 +112,9 @@ Key capabilities include its powerful encryption mechanisms, specialized ESXi lo
 Below is detailed information on how The Gentlemen ransomware is offered as a Ransomware-as-a-Service (RaaS) and its key features.
 **Briefly about the available functionality:**
 
-![Figure 10](/assets/images/thegentlemen/figure10.png)
+![Figure 10: RaaS advertisement listing Go-based Windows, Linux, NAS, and BSD locker features](/assets/images/thegentlemen/figure10.webp){: loading="lazy" width="772" height="332"}
 
-![Figure 11](/assets/images/thegentlemen/figure11.png)
+![Figure 11: RaaS advertisement listing C-based ESXi locker features](/assets/images/thegentlemen/figure11.webp){: loading="lazy" width="775" height="337"}
 
 - **Reliable Encryption:** Uses XChaCha20 and Curve25519 for strong file encryption.
 - **Configurable Encryption Modes:** Operators can adjust encryption methods for speed and depth, ensuring optimal performance.
@@ -129,10 +128,10 @@ Below is detailed information on how The Gentlemen ransomware is offered as a Ra
 - **Data Collection:** Affiliates must upload encrypted data to a public cloud or approved resource, which will be displayed on the group’s blog.
 - **Security Features:** The program offers tools such as EDR-killer and the multi-chain system only to trusted affiliates.
 
-![Figure 12](/assets/images/thegentlemen/figure12.png)
+![Figure 12: The Gentlemen ESXi locker version details](/assets/images/thegentlemen/figure12.webp){: loading="lazy" width="778" height="256"}
 *Figure 12. “The Gentlemen” ESXI locker version*
 
-![Figure 13](/assets/images/thegentlemen/figure13.png)
+![Figure 13: Forum exchange claiming The Gentlemen locker was written using vibecoding](/assets/images/thegentlemen/figure13.webp){: loading="lazy" width="765" height="307"}
 *Figure 13. A forum user claimed that the locker used by “The Gentlemen” ransomware is written using 'vibecoding' techniques, while “The Gentlemen” seem to approve this statement.*
 
 ## Technical Analysis
@@ -145,12 +144,12 @@ The file hash is as follows:
 
 The file we analyzed is a 64bit Windows executable, written in Golang:
 
-![Figure 14](/assets/images/thegentlemen/figure14.png)
+![Figure 14: Detect It Easy analysis of the 64-bit Go Windows executable](/assets/images/thegentlemen/figure14.webp){: loading="lazy" width="776" height="197"}
 *Figure 14. “Detect it Easy” analysis information*
 
 When launched, the ransomware executable provides an extensive help message, showing various options and flags available:
 
-![Figure 15](/assets/images/thegentlemen/figure15.png)
+![Figure 15: Windows variant command-line help options](/assets/images/thegentlemen/figure15.webp){: loading="lazy" width="783" height="260"}
 *Figure 15. Windows Variant Command Line Options*
 
 The malware requires a “--password” argument to run the encryption routine. We assume that the argument is passed to the executable by a dropper or other kind of loader at the first step of infection.
@@ -180,17 +179,17 @@ Example invocations:
 
 A quick static analysis shows that the executable contains plaintext ransom note hardcoded:
   
-![Figure 16](/assets/images/thegentlemen/figure16.png)
+![Figure 16: Plaintext ransom note embedded in The Gentlemen executable](/assets/images/thegentlemen/figure16.webp){: loading="lazy" width="780" height="347"}
 *Figure 16. The Gentlemen Ransom Note*
 
 While performing the static analysis, we found a hardcoded string “ ! <...> Ransom Protection(DON’T DELETE)” in the sample:
 
-![Figure 17](/assets/images/thegentlemen/figure17.png)
+![Figure 17: Decompiled code showing the embedded Ransom Protection marker string](/assets/images/thegentlemen/figure17.webp){: loading="lazy" width="781" height="252"}
 *Figure 17. Decompiled code segment from the Gentlemen ransomware sample showing the embedded string “ ! <...> Ransom Protection(DON’T DELETE)”*
 
 A forum post by a user “Hastalamuerte” discussed the same marker present in “The Gentlemen” sample, while describing its relation to anti-ransomware functionality. 
 
-![Figure 18](/assets/images/thegentlemen/figure18.png)
+![Figure 18: Forum post by hastalamuerte discussing anti-ransomware protection and bypass](/assets/images/thegentlemen/figure18.webp){: loading="lazy" width="775" height="227"}
 *Figure 18. A forum post shared by a user operating under the alias “hastalamuerte” discusses the string “ ! <...> Ransom Protection(DON’T DELETE)” as an example of anti ransomware protection and bypass solutions.*
 
 ### **“The Gentlemen” PowerShell Operation**

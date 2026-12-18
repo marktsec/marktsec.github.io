@@ -2,6 +2,7 @@
 layout: post
 title: "THREAT ANALYSIS: Beast Ransomware"
 date: 2024-10-18
+origin: cybereason-archive
 categories: [Ransomware, Threat-Intelligence]
 tags: [Beast-Ransomware, RaaS, Windows, Linux, ESXi, SMB, File-Encryption, MITRE-ATT&CK]
 author: Mark T. (marktsec)
@@ -9,7 +10,7 @@ excerpt: "An analysis of Beast ransomware, a multi-platform threat targeting Win
 ---
 
 
-> **Archival notice:** Originally published by Cybereason on October 18, 2025. This copy is maintained for research and portfolio-archival purposes. The [archived original](https://web.archive.org/web/20260219162209/https://www.cybereason.com/blog/threat-analysis-beast-ransomware) remains available through the Internet Archive. All rights remain with the original rights holders.
+> **Archival notice:** Originally published by Cybereason on October 18, 2024. This copy is maintained for research and portfolio-archival purposes. The [archived original](https://web.archive.org/web/20260219162209/https://www.cybereason.com/blog/threat-analysis-beast-ransomware) remains available through the Internet Archive. All rights remain with the original rights holders.
 
 > **Research note:** The analysis and claims below reflect the original publication. Claims made by ransomware operators are presented as claims, not independently verified facts.
 >
@@ -28,12 +29,12 @@ excerpt: "An analysis of Beast ransomware, a multi-platform threat targeting Win
 
 The Beast ransomware group has been active since 2022. In June, the group promoted a partnership program and new capabilities on underground forums. The group has developed and updated multiple versions to meet market demand.
 
-![Figure 1: Invitation to cooperate, advertised in Russian, English, and Chinese](/assets/images/beast/image1.png)
+![Figure 1: Invitation to cooperate, advertised in Russian, English, and Chinese](/assets/images/beast/image1.webp){: width="1001" height="247"}
 *Figure 1: Invitation to cooperate, advertised in Russian, English, and Chinese.*
 
 Earlier versions of Beast, also known as **Monster**, were developed in Delphi and offered through a Ransomware-as-a-Service (RaaS) model.
 
-![Figure 2: First appearance of Beast ransomware on the Russian Anonymous Marketplace](/assets/images/beast/image2.png)
+![Figure 2: First appearance of Beast ransomware on the Russian Anonymous Marketplace](/assets/images/beast/image2.webp){: loading="lazy" width="998" height="415"}
 *Figure 2: First appearance of Beast ransomware on the Russian Anonymous Marketplace.*
 
 ## Technical Analysis
@@ -44,7 +45,7 @@ The Windows versions examined in the research demonstrated the following capabil
 
 - A combination of elliptic-curve cryptography and ChaCha20 encryption.
 - Written in the C programming language.
-  ![Figure 3: Beast Windows binary](/assets/images/beast/image3.png)
+  ![Figure 3: Beast Windows binary](/assets/images/beast/image3.webp){: loading="lazy" width="707" height="292"}
   *Figure 3: Beast Windows binary.*
 - Segmented file encryption.
 - ZIP wrapper mode, in which files are converted on the fly to `.zip` files with the ransom note inside.
@@ -55,7 +56,7 @@ The Windows versions examined in the research demonstrated the following capabil
 - Subnet scanning.
 
 In August 2024, an offline builder was promoted with options to configure builds for Windows, NAS, and ESXi.
-![Figure 4: New Beast offline builder](/assets/images/beast/image4.png)
+![Figure 4: New Beast offline builder](/assets/images/beast/image4.webp){: loading="lazy" width="995" height="643"}
 *Figure 4: New Beast offline builder.*
 
 ### Beast Operating System Support — Linux and ESXi
@@ -74,7 +75,7 @@ The VMware ESXi version includes additional options:
 - Shutting down a virtual machine and encrypting the machine's files.
 - Excluding selected VM IDs from processing.
 
-![Figure 5: Linux and ESXi version parameters](/assets/images/beast/image5.png)
+![Figure 5: Linux and ESXi version parameters](/assets/images/beast/image5.webp){: loading="lazy" width="995" height="551"}
 *Figure 5: Linux and ESXi version parameters.*
 
 ### Binary Analysis — "BEAST HERE?"
@@ -87,7 +88,7 @@ To prevent multiple instances from running simultaneously on the same system, Be
 
 This mutex helps ensure that only one instance executes at a time.
 
-![Figure 6: Beast creating a mutex object with the `BEAST HERE?` string](/assets/images/beast/image6.png)
+![Figure 6: Beast creating a mutex object with the `BEAST HERE?` string](/assets/images/beast/image6.webp){: loading="lazy" width="836" height="158"}
 *Figure 6: Beast creating a mutex object with the `BEAST HERE?` string.*
 
 ### Geographical Exclusion
@@ -98,14 +99,14 @@ The malware checks the system's default language settings and country code, and 
 
 The malware uses `iplogger.co` to query the victim's IP address and location.
 
-![Figure 7: Checking victim IP and location through iplogger.co](/assets/images/beast/image7.png)
+![Figure 7: Checking victim IP and location through iplogger.co](/assets/images/beast/image7.webp){: loading="lazy" width="1006" height="52"}
 *Figure 7: Checking victim IP and location through iplogger.co.*
 
 ### SMB Scanning
 
 Beast performs SMB scans to search automatically for computers on nearby networks. This is a self-propagation mechanism that can help the payload spread without further user interaction.
 
-![Figure 8: Beast SMB scanning](/assets/images/beast/image8.png)
+![Figure 8: Beast SMB scanning](/assets/images/beast/image8.webp){: loading="lazy" width="790" height="427"}
 *Figure 8: Beast SMB scanning.*
 
 ### Restart Manager DLL — `RstrtMgr.dll`
@@ -114,14 +115,14 @@ The Windows Restart Manager component helps manage applications and services tha
 
 Before encrypting files, the ransomware stops services and processes to unlock files and close them safely.
 
-![Figure 9: Loading RstrtMgr dll.](/assets/images/beast/image9.png)
+![Figure 9: Loading RstrtMgr dll.](/assets/images/beast/image9.webp){: loading="lazy" width="432" height="57"}
 
-![Figure 10: Kill services via RstrtMgr dll.](/assets/images/beast/image10.png)
+![Figure 10: Kill services via RstrtMgr dll.](/assets/images/beast/image10.webp){: loading="lazy" width="867" height="172"}
 
 A list of services targeted by Beast.
-![Figure 11: List of targeted services.](/assets/images/beast/image11.png)
+![Figure 11: List of targeted services.](/assets/images/beast/image11.webp){: loading="lazy" width="867" height="582"}
 
-![Figure 12: List of targeted services 2.](/assets/images/beast/image12.png)
+![Figure 12: List of targeted services 2.](/assets/images/beast/image12.webp){: loading="lazy" width="858" height="590"}
 
 #### Services targeted by Beast ransomware
 
@@ -203,39 +204,39 @@ When Beast initiates shadow copy deletion, it uses Windows Management Instrument
 
 This behavior is intended to remove shadow copies that could otherwise help a victim restore files.
 
-![Figure 13: Beast querying shadow copies](/assets/images/beast/image13.png)
+![Figure 13: Beast querying shadow copies](/assets/images/beast/image13.webp){: loading="lazy" width="1011" height="178"}
 *Figure 13: Beast querying shadow copies.*
 
 
-![Figure 14: Beast deleting shadow copies](/assets/images/beast/image14.png)
+![Figure 14: Beast deleting shadow copies](/assets/images/beast/image14.webp){: loading="lazy" width="1007" height="162"}
 *Figure 14: Beast deleting shadow copies.*
 
 ### File Encryption
 
 Beast uses multithreading to accelerate encryption. A parent thread identifies files and distributes them to child threads, which encrypt different files concurrently. This allows the ransomware to use available system resources and process multiple files in parallel.
-![Figure 15: Beast ransomware threads demonstrating multithreading](/assets/images/beast/image15.png)
+![Figure 15: Beast ransomware threads demonstrating multithreading](/assets/images/beast/image15.webp){: loading="lazy" width="453" height="795"}
 *Figure 15: Beast ransomware threads demonstrating multithreading.*
 The ransomware targets multiple file types, including documents, pictures, videos, and databases. Once encrypted, files cannot be accessed without the decryption key controlled by the attackers.
 
-![Figure 16: PDF file encryption process example](/assets/images/beast/image16.png)
+![Figure 16: PDF file encryption process example](/assets/images/beast/image16.webp){: loading="lazy" width="1002" height="198"}
 *Figure 16: PDF file encryption process example.*
 
-![Figure 17: Encrypted files](/assets/images/beast/image17.png)
+![Figure 17: Encrypted files](/assets/images/beast/image17.webp){: loading="lazy" width="818" height="655"}
 *Figure 17: Encrypted files.*
 
 ### Ransom Note
 
 A ransom-note thread extracts and decodes the note embedded in the malware's settings. The note is then written as `README.txt` in each directory that is not excluded from encryption.
 
-![Figure 18: creation of the `README.txt` ransom note](/assets/images/beast/image18.png)
+![Figure 18: creation of the `README.txt` ransom note](/assets/images/beast/image18.webp){: loading="lazy" width="997" height="62"}
 *Figure 18: Creation of the `README.txt` ransom note.*
 
-![Figure 19: Ransom note](/assets/images/beast/image19.png)
+![Figure 19: Ransom note](/assets/images/beast/image19.webp){: loading="lazy" width="1015" height="465"}
 *Figure 19: Ransom note.*
 
 The Beast GUI can be displayed during encryption by holding **ALT+CTRL** and typing **666**.
 
-![Figure 20: Beast ransomware GUI](/assets/images/beast/image20.png)
+![Figure 20: Beast ransomware GUI](/assets/images/beast/image20.webp){: loading="lazy" width="806" height="611"}
 *Figure 20: Ransom note.*
 
 ## Indicators of Compromise (IOCs)

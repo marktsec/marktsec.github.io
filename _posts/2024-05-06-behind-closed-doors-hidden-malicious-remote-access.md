@@ -2,6 +2,7 @@
 layout: post
 title: "Behind Closed Doors: The Rise of Hidden Malicious Remote Access"
 date: 2024-05-06
+origin: cybereason-archive
 categories: [Malware, Threat-Intelligence]
 tags: [hVNC, hRDP, RAT, XWorm, Xeno-RAT, Venom-RAT, Remote-Access, Evasion]
 author: Mark T. (marktsec)
@@ -52,7 +53,7 @@ The concealed desktop is not visible to the user. hVNC can also emulate keyboard
 
 Supporting multiple desktops and replicating user input is technically complex because VNC does not inherently support multiple desktop environments. Microsoft Windows provides the `CreateWindowStation` and `CreateDesktop` functions to create additional window stations and desktops, but their use is constrained by desktop heap capacity.
 
-![Figure 1: example of Win32 API calls included in various RATs](/assets/images/hvnc/image1.png)
+![Figure 1: example of Win32 API calls included in various RATs](/assets/images/hvnc/image1.png){: width="853" height="154"}
 *Figure 1: Example of Win32 API calls included in various RATs.*
 
 ## What Is hRDP?
@@ -63,7 +64,7 @@ Remote Desktop Protocol (RDP), developed by Microsoft, enables remote access to 
 
 VNC is platform-independent, while RDP is designed specifically for Windows environments.
 
-![Figure 2: RDP Connection Prompt](/assets/images/hvnc/image2.png)
+![Figure 2: RDP Connection Prompt](/assets/images/hvnc/image2.webp){: loading="lazy" width="738" height="457"}
 *Figure 2: RDP Connection Prompt.*
 
 ### Hidden Remote Desktop Protocol
@@ -84,7 +85,7 @@ RATs are malware designed to provide remote control over a victim's computer. Th
 
 In most contemporary RATs, malware authors are increasingly integrating hVNC and hRDP as optional features. These techniques are, of course, favored by criminal actors for their effectiveness in maintaining persistent, stealth access to compromised systems.
 
-![Figure 3: XWorm user interface showing hVNC and hRDP features](/assets/images/hvnc/image3.png)
+![Figure 3: XWorm user interface showing hVNC and hRDP features](/assets/images/hvnc/image3.webp){: loading="lazy" width="789" height="343"}
 *Figure 3: XWorm user interface showing hVNC and hRDP features.*
 
 ### RAT Advertising in Malicious Forums
@@ -95,8 +96,8 @@ Malware forums and dedicated Malware-as-a-Service (MaaS) websites represent the 
 
 A successor to Quasar RAT known for its wide array of malicious capabilities, Venom RAT is a multi-function malware tool that supports keylogging, surveillance, file management, and remote command execution. Use of hVNC to remain hidden on infected machines is offered as a premium feature for purchase, and includes customer support.
 
-![Figure 4: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image4.png)
-![Figure 5: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image5.png)
+![Figure 4: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image4.webp){: loading="lazy" width="942" height="517"}
+![Figure 5: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image5.webp){: loading="lazy" width="945" height="271"}
 *Figure 4 and 5: Venom RAT hVNC feature advertised on a dedicated website.*
 
 ### XWorm RAT
@@ -105,7 +106,7 @@ XWorm RAT is a multifunctional tool for Windows, with capabilities associated wi
 
 Its encryption of communications between the client and server ensures that transactions remain secure and hidden from network monitoring tools. It now includes advanced hVNC features like copy/paste and file management and monitoring, enhancing the attacker's control over the compromised system. XWorm's capability to run hVNC directly in memory further obscures its presence.
 
-![Figure 6: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image6.png)
+![Figure 6: Venom RAT hVNC feature advertised on a dedicated website](/assets/images/hvnc/image6.webp){: loading="lazy" width="922" height="834"}
 *Figure 6: XWorm RAT hVNC and hRDP features offered on malware forums.*
 
 ### Pandora hVNC
@@ -114,8 +115,8 @@ Pandora hVNC had been circulating in cybercrime forums since 2021 and was market
 
 It employs reverse connection techniques to circumvent firewall restrictions and includes a lightweight TCP server for efficient and encrypted remote command and control operations. This tool enables complete access and control over infected systems, including mouse and keyboard inputs, and can even navigate two-factor authentication in certain scenarios. Additional features include browser profile cloning for data theft, process suspension, CMD/PowerShell access, crypter compatibility for code obfuscation, and stealth operations through memory-only stub injection, all contributing to its evasion of antivirus detection.
 
-![Figure 7: Pandora hVNC feature on its dedicated website](/assets/images/hvnc/image7.png)
-![Figure 8: Pandora hVNC feature on its dedicated website](/assets/images/hvnc/image8.png)
+![Figure 7: Pandora hVNC feature on its dedicated website](/assets/images/hvnc/image7.webp){: loading="lazy" width="955" height="334"}
+![Figure 8: Pandora hVNC feature on its dedicated website](/assets/images/hvnc/image8.webp){: loading="lazy" width="531" height="364"}
 *Figure 7 and 8: Venom RAT hVNC feature advertised on a dedicated website.*
 
 ### Xeno RAT
@@ -124,20 +125,20 @@ Xeno RAT targets Windows and is written in C#. The report describes it as an adv
 
 Alongside hVNC, Xeno RAT boasts a comprehensive feature set aimed at surveillance and system manipulation, including live microphone access, a Socks5 reverse proxy for bypassing network restrictions, and regular updates enhancing its effectiveness and user experience. Its development from scratch signifies a tailored approach to remote access, emphasizing ease of use without compromising on power or versatility
 
-![Figure 9: Xeno RAT hVNC and hRDP features](/assets/images/hvnc/image9.png)
-![Figure 10: Xeno RAT hVNC and hRDP features](/assets/images/hvnc/image10.png)
+![Figure 9: Xeno RAT hVNC and hRDP features](/assets/images/hvnc/image9.webp){: loading="lazy" width="940" height="604"}
+![Figure 10: Xeno RAT hVNC and hRDP features](/assets/images/hvnc/image10.webp){: loading="lazy" width="943" height="438"}
 *Figure 9 and 10: Xeno RAT hVNC and hRDP features.*
 
 ### Prolific Marketplace
 
 The cybercrime ecosystem thrives via malware forums and dark web marketplaces acting as hubs for the trade of advanced tools and services. Screen captures from these forums reveal listings for malware like hRDP-enhanced tools and Xeno RAT, illustrating the widespread availability and demand for such capabilities.
 
-![Figure 11: Malware Seller Account On Malware Forums](/assets/images/hvnc/image11.png)
+![Figure 11: Malware Seller Account On Malware Forums](/assets/images/hvnc/image11.webp){: loading="lazy" width="934" height="619"}
 *Figure 11: Malware Seller Account On Malware Forums.*
 
 Cobalt Strike Beacon Object File (BOF) implementation of a hidden desktop, indicating that hidden desktop capabilities were being made available beyond standalone RATs.
 
-![Figure 12: Cobalt Strike BOF Offering Hidden Desktop Features](/assets/images/hvnc/image12.png)
+![Figure 12: Cobalt Strike BOF Offering Hidden Desktop Features](/assets/images/hvnc/image12.webp){: loading="lazy" width="810" height="249"}
 *Figure 12: Cobalt Strike BOF Offering Hidden Desktop Features.*
 
 As these platforms continue to facilitate the proliferation of advanced malware tools, the digital battleground becomes increasingly complex, with hVNC and hRDP serving as critical components in the ever-expanding toolkit of the modern cybercriminal.
@@ -153,7 +154,7 @@ During testing, Google Chrome opened through hVNC on the attacker's machine but 
 
 PowerShell commands executed through hVNC from the attacker's machine were also invisible to the victim.
 
-![Figure 13: Command line used by the RAT to open Chrome through hVNC](/assets/images/hvnc/image13.png)
+![Figure 13: Command line used by the RAT to open Chrome through hVNC](/assets/images/hvnc/image13.webp){: loading="lazy" width="979" height="54"}
 *Figure 13: Command line used by the RAT to open Chrome through hVNC.*
 
 
@@ -165,7 +166,7 @@ Crucially, hVNC is compatible with major browsers, applications, and tools. In t
 
 Similar to our previous testing but using XWorm RAT, I simulated an attacker opening a browser window covertly on the compromised system.
 
-![Figure 14: hVNC Process Tree](/assets/images/hvnc/image14.png)
+![Figure 14: hVNC Process Tree](/assets/images/hvnc/image14.webp){: loading="lazy" width="958" height="408"}
 *Figure 14: hVNC Process Tree.*
 
 The XWorm interface offered two deployment options for hVNC:
@@ -173,12 +174,12 @@ The XWorm interface offered two deployment options for hVNC:
 - **RunPE:** The hVNC process is injected into a legitimate executable already present on disk. This may leave artifacts that security products can detect.
 - **In-memory execution:** The hVNC process runs in RAM without writing its components to disk, potentially making it more difficult for antivirus products to detect.
 
-![Figure 15: XWorm hVNC Menu Options](/assets/images/hvnc/image15.png)
+![Figure 15: XWorm hVNC Menu Options](/assets/images/hvnc/image15.webp){: loading="lazy" width="772" height="334"}
 *Figure 15: XWorm hVNC Menu Options.*
 
 In the observed example, the attack used the legitimate process `cvtres.exe` as an injection target.
 
-![Figure 16: injection into the `cvtres.exe` process](/assets/images/hvnc/image16.png)
+![Figure 16: injection into the `cvtres.exe` process](/assets/images/hvnc/image16.webp){: loading="lazy" width="852" height="667"}
 *Figure 16: injection into the `cvtres.exe` process.*
 
 The injected `cvtres.exe` process established network connections to a remote server.
@@ -198,7 +199,7 @@ hVNC also observed running in memory without injecting into `cvtres.exe`.
 
 Analysis of XWorm's hRDP feature showed a successful hidden RDP connection.
 
-![Figure 17: Successful hRDP connection on the attacker side](/assets/images/hvnc/image17.png)
+![Figure 17: Successful hRDP connection on the attacker side](/assets/images/hvnc/image17.webp){: loading="lazy" width="859" height="696"}
 *Figure 17: Successful hRDP connection on the attacker side.*
 
 The resulting process tree showed that a newly created user, `HRDP4$`, owned the Firefox process. Separate user account is created to use a different remote connection session from the victim's, avoiding visible anomalies in the victim's session.
@@ -219,7 +220,7 @@ The original research identifies the following behavioral detection opportunitie
 XWorm executes command lines that launch hidden browsers using the unusual Firefox flag `-no-remote-profile` and Chrome flag `--disable-gpu`.
 
 Below is an example of the XenoRATof XenoRAT command line generated by XWorm when launching hidden browsers using the unusual flag -no-remote-profile.
-![Figure 18: unusual flag -no-remote-profile](/assets/images/hvnc/image18.png)
+![Figure 18: unusual flag -no-remote-profile](/assets/images/hvnc/image18.webp){: loading="lazy" width="961" height="49"}
 
 
 ## Conclusion

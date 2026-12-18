@@ -2,13 +2,12 @@
 layout: post
 title: "The Curious Case of PlayBoy Locker"
 date: 2025-03-25
+origin: cybereason-archive
 categories: [Ransomware, Threat-Intelligence]
 tags: [PlayBoy-Locker, RaaS, Windows, ESXi, NAS, Active-Directory, LDAP, MITRE-ATT&CK]
 author: Mark T. (marktsec)
 excerpt: "An in-depth analysis of PlayBoy Locker ransomware, examining its capabilities across Windows, NAS, and ESXi environments. The research explores its execution flow, LDAP-based network discovery, process and service termination, shadow copy deletion, and file-encryption mechanisms, highlighting how the ransomware attempts to disrupt enterprise infrastructure and prevent recovery."
 ---
-
-# The Curious Case of PlayBoy Locker
 
 *An analysis of the PlayBoy Locker ransomware-as-a-service (RaaS) operation.*
 
@@ -26,23 +25,23 @@ excerpt: "An in-depth analysis of PlayBoy Locker ransomware, examining its capab
 
 The PlayBoy Locker group has been active since September 2024. Its initial post on a darknet forum requested beta testers to try the new locker functionality.
 
-![Figure 1: Request for beta testers to try the new locker functionality](/assets/images/plocker/image1.png)
+![Figure 1: Request for beta testers to try the new locker functionality](/assets/images/plocker/image1.webp){: width="1269" height="536"}
 
 The PlayBoy Locker affiliate program was presented on a dark-web forum. Affiliates were expected to share a percentage of ransom payments with the service operator, with the advertised revenue split set at **85/15%**.
 
-![Figure 2: PlayBoy affiliate program presentation on the Russian Anonymous Marketplace](/assets/images/plocker/image2.png)
+![Figure 2: PlayBoy affiliate program presentation on the Russian Anonymous Marketplace](/assets/images/plocker/image2.webp){: loading="lazy" width="624" height="312"}
 
-![Figure 3: Additional view of the PlayBoy affiliate program presentation](/assets/images/plocker/image3.png)
+![Figure 3: Additional view of the PlayBoy affiliate program presentation](/assets/images/plocker/image3.webp){: loading="lazy" width="468" height="89"}
 
 PlayBoy Locker also created an onion site and listed its first victim.
 
-![Figure 4:  PlayBoy Locker onion site / first listed victim](/assets/images/plocker/image4.png)
+![Figure 4:  PlayBoy Locker onion site / first listed victim](/assets/images/plocker/image4.webp){: loading="lazy" width="624" height="500"}
 
 Unexpectedly, the operators later published a sales pitch on the dark web, attempting to sell the project and bring the operation to a close.
 
-![Figure 5:   PlayBoy Locker project sale announcement](/assets/images/plocker/image5.png)
+![Figure 5:   PlayBoy Locker project sale announcement](/assets/images/plocker/image5.webp){: loading="lazy" width="624" height="250"}
 
-![Figure 6: Additional view of the project sale announcement](/assets/images/plocker/image6.png)
+![Figure 6: Additional view of the project sale announcement](/assets/images/plocker/image6.webp){: loading="lazy" width="624" height="232"}
 
 ## Technical Analysis
 
@@ -64,7 +63,7 @@ The known Windows versions of PlayBoy Locker demonstrate the following capabilit
 - Customizable ransom note.
 - Recycle Bin emptying.
 
-![Figure 7: PlayBoy Locker Windows binary](/assets/images/plocker/image7.png)
+![Figure 7: PlayBoy Locker Windows binary](/assets/images/plocker/image7.webp){: loading="lazy" width="624" height="180"}
 
 ### Additional Support — NAS and ESXi
 
@@ -81,17 +80,17 @@ The PlayBoy Locker offering also includes builds for ESXi and network-attached s
 
 - Simple, single-path encryption.
 
-![Figure 8: NAS and ESXi build options / capabilities](/assets/images/plocker/image8.png)
+![Figure 8: NAS and ESXi build options / capabilities](/assets/images/plocker/image8.webp){: loading="lazy" width="624" height="332"}
 
 Binary generation can be automated through a web-based builder.
 
-![Figure 9: Web-based PlayBoy Locker builder](/assets/images/plocker/image9.png)
+![Figure 9: Web-based PlayBoy Locker builder](/assets/images/plocker/image9.webp){: loading="lazy" width="624" height="382"}
 
 Active chats panel and administration panels.
 
-![Figure 10: Affiliate chat panel](/assets/images/plocker/image10.png)
+![Figure 10: Affiliate chat panel](/assets/images/plocker/image10.webp){: loading="lazy" width="1430" height="626"}
 
-![Figure 11: PlayBoy Locker administration panel](/assets/images/plocker/image11.png)
+![Figure 11: PlayBoy Locker administration panel](/assets/images/plocker/image11.webp){: loading="lazy" width="624" height="280"}
 
 ### Binary Analysis
 
@@ -109,9 +108,9 @@ The LDAP scan requires the following parameters:
 - `-u` — username.
 - `-p` — password.
 
-![Figure 12: LDAP query searching for available machines on the network](/assets/images/plocker/image12.png)
+![Figure 12: LDAP query searching for available machines on the network](/assets/images/plocker/image12.webp){: loading="lazy" width="624" height="314"}
 
-![Figure 13: Strings related to remote service creation](/assets/images/plocker/image13.png)
+![Figure 13: Strings related to remote service creation](/assets/images/plocker/image13.webp){: loading="lazy" width="596" height="776"}
 
 #### Restart Manager DLL Loading
 
@@ -119,7 +118,7 @@ The LDAP scan requires the following parameters:
 
 PlayBoy Locker using Restart Manager-related functionality as part of its preparation for encryption. Before encrypting files, the ransomware stops selected processes and services to release files that may otherwise remain locked.
 
-![Figure 14: List of processes and services targeted by PlayBoy Locker](/assets/images/plocker/image14.png)
+![Figure 14: List of processes and services targeted by PlayBoy Locker](/assets/images/plocker/image14.webp){: loading="lazy" width="624" height="156"}
 
 | # | Process / Service |
 |---:|---|
@@ -183,7 +182,7 @@ When PlayBoy Locker initiates shadow-copy deletion, it invokes:
 vssadmin delete shadows /all /quiet
 ```
 
-![Figure 15: PlayBoy Locker shadow-copy deletion attempt](/assets/images/plocker/image15.png)
+![Figure 15: PlayBoy Locker shadow-copy deletion attempt](/assets/images/plocker/image15.webp){: loading="lazy" width="624" height="20"}
 
 #### File Encryption
 
@@ -193,19 +192,19 @@ Dynamic-analysis observations show multiple threads operating in parallel. This 
 
 PlayBoy Locker uses encryption to lock files on connected devices across a network. 
 
-![Figure 16: Multiple threads observed during dynamic analysis](/assets/images/plocker/image16.png)
+![Figure 16: Multiple threads observed during dynamic analysis](/assets/images/plocker/image16.webp){: loading="lazy" width="464" height="448"}
 
-![Figure 17: Example of the PDF file encryption process](/assets/images/plocker/image17.png)
+![Figure 17: Example of the PDF file encryption process](/assets/images/plocker/image17.webp){: loading="lazy" width="624" height="66"}
 
-![Figure 18: Encrypted files](/assets/images/plocker/image18.png)
+![Figure 18: Encrypted files](/assets/images/plocker/image18.webp){: loading="lazy" width="624" height="236"}
 
 #### Ransom Note
 
 The ransom-note thread extracts and decodes the note embedded in the malware's configuration. It then saves the note as `INSTRUCTIONS.txt` in each directory that is not explicitly excluded from encryption.
 
-![Figure 19: Creation of INSTRUCTIONS.txt](/assets/images/plocker/image19.png)
+![Figure 19: Creation of INSTRUCTIONS.txt](/assets/images/plocker/image19.webp){: loading="lazy" width="624" height="68"}
 
-![Figure 20: PlayBoy Locker ransom note](/assets/images/plocker/image20.png)
+![Figure 20: PlayBoy Locker ransom note](/assets/images/plocker/image20.webp){: loading="lazy" width="624" height="248"}
 
 #### Self-Deletion
 
