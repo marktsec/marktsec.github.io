@@ -1,0 +1,42 @@
+- title: '"Say My Name": How MioLab is Building a macOS Stealer Empire'
+  date: 2026-03-20
+  url: https://www.levelblue.com/blogs/spiderlabs-blog/say-my-name-how-miolab-is-building-macos-stealer-empire
+  categories:
+    - threat-intelligence
+    - malware
+  tags:
+    - MioLab
+    - macOS
+    - Infostealer
+    - MaaS
+    - ClickFix
+  excerpt: "Analysis of MioLab (Nova), a Malware-as-a-Service macOS infostealer leveraging ClickFix lures, native utilities such as dscl and curl, and extensive browser, Keychain, and cryptocurrency harvesting."
+
+- title: "The Godfather of Ransomware? Inside DragonForce's Cartel Ambitions"
+  date: 2026-02-03
+  url: https://www.levelblue.com/blogs/spiderlabs-blog/the-godfather-of-ransomware-inside-dragonforces-cartel-ambitions
+  categories:
+    - ransomware
+    - threat-intelligence
+  tags:
+    - DragonForce
+    - RaaS
+    - Cartel
+    - Extortion
+    - Cross-Platform
+  excerpt: "Examination of DragonForce's shift toward a syndicate-style ransomware cartel model, offering white-label infrastructure, dry-run testing, and intelligence-driven extortion audits to partner groups."
+
+- title: "19 Shades of LockBit 5.0: Inside the Latest Cross-Platform Ransomware (Part 1)"
+  date: 2026-01-30
+  url: https://www.levelblue.com/blogs/spiderlabs-blog/19-shades-of-lockbit5.0-inside-the-latest-cross-platform-ransomware-part-1
+  categories:
+    - ransomware
+    - threat-intelligence
+    - malware
+  tags:
+    - LockBit
+    - ESXi
+    - Ransomware
+    - Anti-Analysis
+    - Cross-Platform
+  excerpt: "Technical breakdown of the VMware ESXi variant from leaked LockBit 5.0 samples, covering virtual machine enumeration and shutdown via vim-cmd alongside anti-debugging and anti-analysis checks."
