@@ -266,6 +266,7 @@ h4 {
   }
 
   .site-menu {
+    display: none;
     position: fixed;
     inset: auto;
     inset-block-start: 5.25rem;
@@ -290,12 +291,6 @@ h4 {
 
   .site-menu::backdrop {
     background: rgba(3, 4, 6, 0.55);
-  }
-
-  @supports not selector(:popover-open) {
-    .site-menu[popover]:not(.\:popover-open) {
-      display: none;
-    }
   }
 
   .site-menu:where(:popover-open, .\:popover-open) {
